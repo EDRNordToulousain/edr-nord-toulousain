@@ -7,7 +7,6 @@ import { PartnerPage } from "./PartnerPage";
 import { NewsPage } from "./NewsPage";
 import { SeasonCalendar as MonthlySeasonCalendar } from "./SeasonCalendar";
 import { TournamentCountdown } from "./TournamentCountdown";
-import { TournamentTabs } from "./TournamentTabs";
 import { EducatorGrid } from "./EducatorGrid";
 import { GalleryPage } from "./GalleryPage";
 import { MeetingsPage } from "./MeetingsPage";
@@ -58,8 +57,115 @@ function Choice({ title, text, href }: { title: string; text: string; href: stri
 }
 
 function Tournament({ edition = false }: { edition?: boolean }) {
-  if (!edition) return <><PageHero title="Le tournoi de l’EDR Nord Toulousain" text="Un grand rendez-vous sportif et convivial porté par l’école de rugby." /><Container className="py-16"><Choice title="Édition 2027" text="Découvrez les premières informations sur la prochaine édition." href="/tournoi-edr/2027" /></Container></>;
-  return <><PageHero eyebrow="Rendez-vous officiel" title="Tournoi de l’EDR Nord Toulousain — Édition 2027" text="L’EDR Nord Toulousain prépare son tournoi 2027. Les équipes participantes, le programme, les horaires et les modalités d’inscription seront annoncés prochainement." /><Container className="py-16"><div className="mb-8 rounded-3xl border-2 border-red bg-white p-6 text-center shadow-card"><p className="text-sm font-black uppercase tracking-[.18em] text-red">Date officielle</p><p className="mt-2 text-3xl font-black text-night sm:text-5xl">{tournament2027.date}</p></div><TournamentCountdown target={tournament2027.target} /><a href={tournament2027.poster} target="_blank" rel="noopener noreferrer" className="mt-10 block rounded-3xl focus:outline-none focus-visible:ring-4 focus-visible:ring-blue"><ImageWithFallback src={tournament2027.poster} alt="Affiche du tournoi 2027 de l’EDR Nord Toulousain" placeholder="Affiche officielle à venir" note="Le visuel pourra être ajouté sans modifier la page." objectFit="contain" background="light" className="mx-auto aspect-[3/4] max-h-[56rem] max-w-3xl rounded-3xl shadow-card" /></a><div className="mt-8"><InfoGrid items={[["Lieu", tournament2027.place], ["Catégories concernées", tournament2027.categories], ["Horaires", tournament2027.hours], ["Inscriptions", tournament2027.registration]]} /></div><TournamentTabs /><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{["Bulletin d’inscription", "Modalités d’inscription", "Catégories concernées", "Programme", "Équipes participantes", "Idées d’hébergement pour les groupes", "Restauration", "Plan d’accès", "Partenaires du tournoi", "Informations pratiques", "Résultats", "Galerie photos"].map((item) => <Card key={item}><h2 className="font-black text-night">{item}</h2><p className="mt-2 text-sm text-slate-500">Informations à venir</p></Card>)}</div></Container></>;
+  if (!edition) {
+    return (
+      <>
+        <PageHero
+          title="Le tournoi de l’EDR Nord Toulousain"
+          text="Un grand rendez-vous sportif et convivial porté par l’école de rugby."
+        />
+        <Container className="py-16">
+          <Choice
+            title="Édition 2027"
+            text="Découvrez les premières informations sur la prochaine édition."
+            href="/tournoi-edr/2027"
+          />
+        </Container>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Rendez-vous officiel"
+        title="Tournoi de l’EDR Nord Toulousain — Édition 2027"
+        text="L’EDR Nord Toulousain prépare son tournoi 2027. Les équipes participantes, le programme, les horaires et les modalités d’inscription seront annoncés prochainement."
+      />
+      <Container className="py-16">
+        <div className="mb-8 rounded-3xl border-2 border-red bg-white p-6 text-center shadow-card">
+          <p className="text-sm font-black uppercase tracking-[.18em] text-red">Date officielle</p>
+          <p className="mt-2 text-3xl font-black text-night sm:text-5xl">{tournament2027.date}</p>
+        </div>
+        <TournamentCountdown target={tournament2027.target} />
+        <a
+          href={tournament2027.poster}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 block rounded-3xl focus:outline-none focus-visible:ring-4 focus-visible:ring-blue"
+        >
+          <ImageWithFallback
+            src={tournament2027.poster}
+            alt="Affiche du tournoi 2027 de l’EDR Nord Toulousain"
+            placeholder="Affiche officielle à venir"
+            note="Le visuel pourra être ajouté sans modifier la page."
+            objectFit="contain"
+            background="light"
+            className="mx-auto aspect-[3/4] max-h-[56rem] max-w-3xl rounded-3xl shadow-card"
+          />
+        </a>
+        <div className="mt-8">
+          <InfoGrid
+            items={[
+              ["Lieu", tournament2027.place],
+              ["Catégories concernées", tournament2027.categories],
+              ["Horaires", tournament2027.hours],
+              ["Inscriptions", tournament2027.registration],
+            ]}
+          />
+        </div>
+      </Container>
+    </>
+  );
+}
+
+const tournamentFeatures = {
+  "le-tournoi": {
+    image: "/images/tournoi/programme-tournoi.webp",
+    alt: "Le tournoi du Nord Toulousain Rugby Festival",
+    description:
+      "Une grande journée de rugby placée sous le signe du jeu, du partage et de la convivialité. Les catégories, les équipes participantes et les différents challenges seront présentés prochainement.",
+  },
+  "village-rugby": {
+    image: "/images/tournoi/village-rugby.webp",
+    alt: "Le village rugby du Nord Toulousain Rugby Festival",
+    description:
+      "Autour des terrains, le Village Rugby proposera différentes animations et expériences à découvrir en famille. Le programme complet et les intervenants seront annoncés au fil des prochaines semaines.",
+  },
+  "village-gourmand": {
+    image: "/images/tournoi/village-gourmand.webp",
+    alt: "Le village gourmand du Nord Toulousain Rugby Festival",
+    description:
+      "Une offre de restauration salée et sucrée accompagnera la journée, avec plusieurs temps gourmands prévus. Les menus, les horaires et les différentes propositions seront précisés prochainement.",
+  },
+  ambiance: {
+    image: "/images/tournoi/ambiance.webp",
+    alt: "L’ambiance du Nord Toulousain Rugby Festival",
+    description:
+      "Musique, animations et moments festifs rythmeront le tournoi pour faire vibrer les terrains et le village. Les groupes et animations présents seront dévoilés progressivement.",
+  },
+} as const;
+
+function TournamentFeature({ slug }: { slug: string }) {
+  const feature = tournamentFeatures[slug as keyof typeof tournamentFeatures];
+
+  if (!feature) return null;
+
+  return (
+    <Container className="py-12 sm:py-16">
+      <ImageWithFallback
+        src={feature.image}
+        alt={feature.alt}
+        placeholder={feature.alt}
+        objectFit="cover"
+        background="light"
+        className="mx-auto aspect-[3/2] w-full max-w-6xl rounded-3xl shadow-card"
+      />
+      <p className="mx-auto mt-6 max-w-4xl text-center text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+        {feature.description}
+      </p>
+    </Container>
+  );
 }
 
 function LotoEvent() {
@@ -200,6 +306,7 @@ export function PageRenderer({ path }: { path: string }) {
   if (path === "calendrier/tournois/saison-2026-2027") return <SeasonCalendar type="tournois" />;
   if (path === "tournoi-edr") return <Tournament edition />;
   if (path === "tournoi-edr/2027") return <Tournament edition />;
+  if (parts[0] === "tournoi-edr" && parts[1]) return <TournamentFeature slug={parts[1]} />;
   if (path === "galerie") return <GalleryPage />;
   if (path === "actualites") return <NewsPage />;
   if (path === "evenements") return <Events />;

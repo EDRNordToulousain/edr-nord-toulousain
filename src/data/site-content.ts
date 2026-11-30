@@ -339,7 +339,16 @@ export const navigation = [
       { label: "Tournois", href: "/calendrier/tournois" },
     ],
   },
-  { label: "Tournoi EDR", href: "/tournoi-edr" },
+  {
+    label: "Tournoi EDR",
+    href: "/tournoi-edr",
+    children: [
+      { label: "Le tournoi", href: "/tournoi-edr/le-tournoi" },
+      { label: "Le village rugby", href: "/tournoi-edr/village-rugby" },
+      { label: "Le village gourmand", href: "/tournoi-edr/village-gourmand" },
+      { label: "L’ambiance", href: "/tournoi-edr/ambiance" },
+    ],
+  },
   { label: "Galerie", href: "/galerie" },
   { label: "Actualités", href: "/actualites" },
   {
@@ -387,6 +396,10 @@ export const allPaths = [
   "/calendrier/tournois/saison-2026-2027",
   "/tournoi-edr",
   "/tournoi-edr/2027",
+  "/tournoi-edr/le-tournoi",
+  "/tournoi-edr/village-rugby",
+  "/tournoi-edr/village-gourmand",
+  "/tournoi-edr/ambiance",
   "/galerie",
   "/actualites",
   "/evenements",
