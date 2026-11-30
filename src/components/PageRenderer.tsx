@@ -231,7 +231,7 @@ function TournamentContent({ slug }: { slug: keyof typeof tournamentFeatures }) 
             <li>💃 Musique et rythmes espagnols</li>
             <li>❤️ Un moment chaleureux réunissant joueurs, familles, bénévoles, éducateurs et supporters</li>
           </ul>
-          <a href="https://www.helloasso.com/associations/ecole-de-rugbynord-toulousain/boutiques/tournoi-gerard-guigne-2027" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-red px-6 py-3 text-center font-black text-white transition hover:bg-coral focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40">Réserver votre paëlla sur HelloAsso <span className="ml-2" aria-hidden="true">↗</span></a>
+          <a href="https://www.helloasso.com/associations/ecole-de-rugby-nord-toulousain/boutiques/tournoi-gerard-guigne-1" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-red px-6 py-3 text-center font-black text-white transition hover:bg-coral focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40">Réserver votre paëlla sur HelloAsso <span className="ml-2" aria-hidden="true">↗</span></a>
         </section>
         <p className="text-center text-lg font-bold leading-8 text-night">Une restauration conviviale pour reprendre des forces entre deux matchs et profiter pleinement de l’événement jusqu’en soirée ! 😋</p>
       </div>
@@ -251,10 +251,9 @@ function TournamentContent({ slug }: { slug: keyof typeof tournamentFeatures }) 
       <section className="rounded-3xl bg-mist p-6 sm:p-8">
         <TournamentHeading>📋 Préparez votre participation</TournamentHeading>
         <p className="mt-3 leading-7 text-slate-600">Retrouvez toutes les informations utiles et anticipez les repas de vos joueurs, éducateurs et accompagnateurs.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           <TournamentLink href="/documents/tournoi/dossier-tournoi-gerard-guigne-2027-partie-1.pdf" icon="📄" title="Programme et inscription" text="Présentation, restauration, horaires et déroulé détaillé de la journée." />
-          <TournamentLink href="/documents/tournoi/dossier-tournoi-gerard-guigne-2027-partie-2.pdf" icon="🗺️" title="Règlement et plans d’accès" text="Règlement sportif, charte, accès au complexe et stationnement." />
-          <TournamentLink href="https://www.helloasso.com/associations/ecole-de-rugbynord-toulousain/boutiques/tournoi-gerard-guigne-2027" icon="🍽️" title="Réserver les repas sur HelloAsso" text="Préparez sereinement votre journée en réservant les repas à l’avance." />
+          <TournamentLink href="https://www.helloasso.com/associations/ecole-de-rugby-nord-toulousain/boutiques/tournoi-gerard-guigne-1" icon="🍽️" title="Réserver les repas sur HelloAsso" text="Préparez sereinement votre journée en réservant les repas à l’avance." />
         </div>
       </section>
 
@@ -264,7 +263,7 @@ function TournamentContent({ slug }: { slug: keyof typeof tournamentFeatures }) 
         <p className="mt-4 max-w-3xl leading-8 text-white/80">Vous venez de loin ? Retrouvez des solutions pratiques pour accueillir votre groupe et profitez de votre passage dans le Nord Toulousain pour découvrir la Ville rose.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <TournamentLink href="/documents/tournoi/hebergements-groupes-tournoi-gerard-guigne-2027.pdf" icon="🏨" title="Où loger avec votre groupe ?" text="Consultez notre sélection d’hébergements à proximité du tournoi." />
-          <TournamentLink href="https://www.toulouse-tourisme.com/assets/uploads/sites/3/2024/02/toulouse-en-10-lieux.pdf" icon="📍" title="Que voir et que faire pendant votre séjour à Toulouse ?" text="Découvrez dix lieux incontournables pour profiter pleinement de votre passage dans la Ville rose." external />
+          <TournamentLink href="/documents/tournoi/carnet-rugby-decouverte-toulouse-2027.pdf" icon="📍" title="Que voir et que faire pendant votre séjour à Toulouse ?" text="Découvrez notre carnet de séjour pour prolonger le tournoi en équipe dans la Ville rose." />
         </div>
       </section>
     </div>
