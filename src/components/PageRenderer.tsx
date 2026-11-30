@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { categories, events, featuredEvents, site, tournament2027 } from "@/data/site-content";
 import { ImageWithFallback } from "./ImageWithFallback";
 import { Button, Card, Container, InfoGrid, PageHero, SectionTitle } from "./UI";
@@ -123,28 +124,152 @@ const tournamentFeatures = {
   "le-tournoi": {
     image: "/images/tournoi/programme-tournoi.webp",
     alt: "Le tournoi du Nord Toulousain Rugby Festival",
-    description:
-      "Une grande journée de rugby placée sous le signe du jeu, du partage et de la convivialité. Les catégories, les équipes participantes et les différents challenges seront présentés prochainement.",
   },
   "village-rugby": {
     image: "/images/tournoi/village-rugby.webp",
     alt: "Le village rugby du Nord Toulousain Rugby Festival",
-    description:
-      "Autour des terrains, le Village Rugby proposera différentes animations et expériences à découvrir en famille. Le programme complet et les intervenants seront annoncés au fil des prochaines semaines.",
   },
   "village-gourmand": {
     image: "/images/tournoi/village-gourmand.webp",
     alt: "Le village gourmand du Nord Toulousain Rugby Festival",
-    description:
-      "Une offre de restauration salée et sucrée accompagnera la journée, avec plusieurs temps gourmands prévus. Les menus, les horaires et les différentes propositions seront précisés prochainement.",
   },
   ambiance: {
     image: "/images/tournoi/ambiance.webp",
     alt: "L’ambiance du Nord Toulousain Rugby Festival",
-    description:
-      "Musique, animations et moments festifs rythmeront le tournoi pour faire vibrer les terrains et le village. Les groupes et animations présents seront dévoilés progressivement.",
   },
 } as const;
+
+function TournamentHeading({ children }: { children: ReactNode }) {
+  return <h2 className="text-2xl font-black tracking-tight text-night sm:text-3xl">{children}</h2>;
+}
+
+function TournamentList({ items }: { items: { icon: string; title: string; text: string }[] }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="font-black text-night"><span className="mr-2" aria-hidden="true">{item.icon}</span>{item.title}</p>
+          <p className="mt-2 leading-7 text-slate-600">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function TournamentLink({ href, icon, title, text, external = false }: { href: string; icon: string; title: string; text: string; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex h-full items-start gap-4 rounded-2xl border-2 border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue hover:shadow-card focus:outline-none focus-visible:ring-4 focus-visible:ring-blue/30"
+    >
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mist text-2xl" aria-hidden="true">{icon}</span>
+      <span>
+        <span className="block font-black text-night group-hover:text-blue">{title} <span aria-hidden="true">↗</span></span>
+        <span className="mt-1 block text-sm leading-6 text-slate-600">{text}{external ? " — Source officielle" : ""}</span>
+      </span>
+    </a>
+  );
+}
+
+function TournamentContent({ slug }: { slug: keyof typeof tournamentFeatures }) {
+  if (slug === "ambiance") {
+    return (
+      <div className="space-y-10">
+        <section className="space-y-4">
+          <TournamentHeading>🎺 Une ambiance festive tout au long de la journée</TournamentHeading>
+          <p className="leading-8 text-slate-700">Pour faire vibrer le tournoi et accompagner les rencontres, des <strong className="font-black text-night">bandas</strong> seront présentes pour mettre l’ambiance sur et autour des terrains ! 🎶</p>
+          <p className="leading-8 text-slate-700">Musique, cuivres, rythmes entraînants et bonne humeur viendront rythmer cette journée. De quoi encourager les équipes, faire danser les supporters et donner à notre tournoi une véritable atmosphère de fête populaire et de rugby ! 🏉🥳</p>
+        </section>
+        <section className="space-y-4 rounded-3xl bg-mist p-6 sm:p-8">
+          <TournamentHeading>📣 Du spectacle avec nos cheerleaders</TournamentHeading>
+          <p className="leading-8 text-slate-700">Place au spectacle avec une représentation de <strong className="font-black text-night">cheerleading</strong> ! ✨</p>
+          <p className="leading-8 text-slate-700">Une animation dynamique et pleine d’énergie qui viendra ponctuer la journée. Chorégraphies, musique, mouvements synchronisés et bonne humeur : un moment de divertissement à partager en famille et à applaudir entre deux rencontres. 👏</p>
+        </section>
+      </div>
+    );
+  }
+
+  if (slug === "village-rugby") {
+    return (
+      <div className="space-y-8">
+        <section className="space-y-4">
+          <TournamentHeading>🎯 Le Village Rugby : des défis pour tous !</TournamentHeading>
+          <p className="leading-8 text-slate-700">Parce que le rugby se vit aussi en dehors du terrain, un véritable Village Rugby accueillera petits et grands. 🏉</p>
+        </section>
+        <TournamentList items={[
+          { icon: "🏆", title: "Challenges sportifs", text: "Précision au pied, concours de passes, tirs au drop, défis d’adresse et de vitesse… Venez tester vos qualités de rugbyman !" },
+          { icon: "📣", title: "Initiation au cheerleading", text: "L’occasion de découvrir cette discipline et de s’essayer à quelques mouvements." },
+          { icon: "🎨", title: "Fresque participative", text: "Chacun pourra apporter sa touche à une œuvre collective aux couleurs du rugby et du tournoi." },
+          { icon: "🛍️", title: "Stands équipementiers et rugby", text: "Découvrez des équipements, accessoires et produits autour de notre sport favori." },
+        ]} />
+        <p className="rounded-2xl bg-blue px-6 py-5 text-center text-lg font-bold leading-8 text-white">Un espace vivant et convivial où chacun pourra participer, découvrir et s’amuser ! 😄</p>
+      </div>
+    );
+  }
+
+  if (slug === "village-gourmand") {
+    return (
+      <div className="space-y-10">
+        <section className="space-y-4">
+          <TournamentHeading>🍴 Un Village Gourmand pour se régaler</TournamentHeading>
+          <p className="leading-8 text-slate-700">Parce qu’une belle fête passe aussi par les plaisirs de la table, un espace gourmand sera proposé tout au long de la journée.</p>
+        </section>
+        <TournamentList items={[
+          { icon: "🌭", title: "La traditionnelle Saucisse Party", text: "L’incontournable du tournoi, préparée avec le sourire par nos bénévoles !" },
+          { icon: "🍦", title: "Douceurs sucrées et glaces", text: "De quoi régaler et rafraîchir petits et grands avec LC.food." },
+          { icon: "🥘", title: "Une soirée espagnole", text: "Une grande paëlla à partager pour prolonger la fête entre supporters, familles et amis." },
+        ]} />
+        <section className="rounded-3xl bg-night p-6 text-white sm:p-8">
+          <p className="text-sm font-black uppercase tracking-[.18em] text-coral">La fête continue</p>
+          <h2 className="mt-2 text-2xl font-black sm:text-3xl">🇪🇸 Une soirée espagnole pour prolonger la fête !</h2>
+          <p className="mt-5 leading-8 text-white/80">Parce que nous ne voulons pas que la fête s’arrête au coup de sifflet final, rendez-vous pour une grande soirée placée sous le signe de la convivialité, de la musique et du partage.</p>
+          <ul className="mt-5 space-y-3 text-white/90">
+            <li>🎶 Une ambiance espagnole et festive</li>
+            <li>🥘 Une grande paëlla à partager</li>
+            <li>💃 Musique et rythmes espagnols</li>
+            <li>❤️ Un moment chaleureux réunissant joueurs, familles, bénévoles, éducateurs et supporters</li>
+          </ul>
+          <a href="https://www.helloasso.com/associations/ecole-de-rugbynord-toulousain/boutiques/tournoi-gerard-guigne-2027" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-red px-6 py-3 text-center font-black text-white transition hover:bg-coral focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40">Réserver votre paëlla sur HelloAsso <span className="ml-2" aria-hidden="true">↗</span></a>
+        </section>
+        <p className="text-center text-lg font-bold leading-8 text-night">Une restauration conviviale pour reprendre des forces entre deux matchs et profiter pleinement de l’événement jusqu’en soirée ! 😋</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-10">
+      <section className="space-y-4">
+        <p className="inline-flex rounded-full bg-red/10 px-4 py-2 text-sm font-black uppercase tracking-wider text-red">🏉 Samedi 5 juin 2027 · Bruguières</p>
+        <TournamentHeading>Le grand tournoi de rugby de l’École de Rugby Nord Toulousain</TournamentHeading>
+        <p className="leading-8 text-slate-700">Le samedi 5 juin 2027, l’École de Rugby Nord Toulousain organise son grand tournoi annuel à Bruguières. Un rendez-vous sportif incontournable qui réunira de nombreuses écoles de rugby venues de différents territoires pour une journée placée sous le signe du jeu, du partage et de la passion du ballon ovale. ❤️💙</p>
+        <p className="leading-8 text-slate-700">Des catégories jeunes, des U8 aux U14, se retrouveront sur les terrains pour défendre les couleurs de leur club, se confronter à de nouvelles équipes et partager les valeurs fondamentales de notre sport : respect, solidarité, engagement, dépassement de soi et esprit d’équipe. 🤝</p>
+        <p className="leading-8 text-slate-700">Tout au long de la journée, les jeunes joueurs enchaîneront les rencontres dans un esprit de compétition positive, où le plaisir de jouer, la progression et la convivialité resteront au cœur de chaque match. 🏆</p>
+      </section>
+
+      <section className="rounded-3xl bg-mist p-6 sm:p-8">
+        <TournamentHeading>📋 Préparez votre participation</TournamentHeading>
+        <p className="mt-3 leading-7 text-slate-600">Retrouvez toutes les informations utiles et anticipez les repas de vos joueurs, éducateurs et accompagnateurs.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <TournamentLink href="/documents/tournoi/dossier-tournoi-gerard-guigne-2027-partie-1.pdf" icon="📄" title="Programme et inscription" text="Présentation, restauration, horaires et déroulé détaillé de la journée." />
+          <TournamentLink href="/documents/tournoi/dossier-tournoi-gerard-guigne-2027-partie-2.pdf" icon="🗺️" title="Règlement et plans d’accès" text="Règlement sportif, charte, accès au complexe et stationnement." />
+          <TournamentLink href="https://www.helloasso.com/associations/ecole-de-rugbynord-toulousain/boutiques/tournoi-gerard-guigne-2027" icon="🍽️" title="Réserver les repas sur HelloAsso" text="Préparez sereinement votre journée en réservant les repas à l’avance." />
+        </div>
+      </section>
+
+      <section className="rounded-3xl bg-night p-6 text-white sm:p-8">
+        <p className="text-sm font-black uppercase tracking-[.18em] text-coral">Organisez votre venue</p>
+        <h2 className="mt-2 text-2xl font-black sm:text-3xl">🧳 Construisez votre séjour autour de notre tournoi</h2>
+        <p className="mt-4 max-w-3xl leading-8 text-white/80">Vous venez de loin ? Retrouvez des solutions pratiques pour accueillir votre groupe et profitez de votre passage dans le Nord Toulousain pour découvrir la Ville rose.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <TournamentLink href="/documents/tournoi/hebergements-groupes-tournoi-gerard-guigne-2027.pdf" icon="🏨" title="Où loger avec votre groupe ?" text="Consultez notre sélection d’hébergements à proximité du tournoi." />
+          <TournamentLink href="https://www.toulouse-tourisme.com/assets/uploads/sites/3/2024/02/toulouse-en-10-lieux.pdf" icon="📍" title="Que voir et que faire pendant votre séjour à Toulouse ?" text="Découvrez dix lieux incontournables pour profiter pleinement de votre passage dans la Ville rose." external />
+        </div>
+      </section>
+    </div>
+  );
+}
 
 function TournamentFeature({ slug }: { slug: string }) {
   const feature = tournamentFeatures[slug as keyof typeof tournamentFeatures];
@@ -159,11 +284,11 @@ function TournamentFeature({ slug }: { slug: string }) {
         placeholder={feature.alt}
         objectFit="cover"
         background="light"
-        className="mx-auto aspect-[3/2] w-full max-w-6xl rounded-3xl shadow-card"
+        className="mx-auto aspect-[3/2] w-full rounded-3xl shadow-card lg:max-w-4xl"
       />
-      <p className="mx-auto mt-6 max-w-4xl text-center text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-        {feature.description}
-      </p>
+      <div className="mx-auto mt-8 max-w-4xl text-base sm:mt-10 sm:text-lg">
+        <TournamentContent slug={slug as keyof typeof tournamentFeatures} />
+      </div>
     </Container>
   );
 }
