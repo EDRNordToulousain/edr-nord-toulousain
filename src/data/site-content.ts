@@ -323,6 +323,7 @@ export const featuredEvents = {
 
 export const navigation = [
   { label: "Bénévoles", href: "/benevoles" },
+  { label: "Scores", href: "/scores" },
   { label: "Accueil", href: "/" },
   { label: "Présentation", href: "/presentation" },
   {
@@ -385,6 +386,7 @@ export const tournament2027 = {
 } as const;
 
 export const allPaths = [
+  "/scores",
   "/presentation",
   "/categories",
   ...categories.map((item) => `/categories/${item.slug}`),
